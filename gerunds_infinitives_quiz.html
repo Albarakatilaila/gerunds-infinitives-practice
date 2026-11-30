@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerunds & Infinitives – Interactive Practice</title>
+<style>
+:root{--green:#39785b;--blue:#285e9e;--bg:#f7f8fc;--card:#fff;--text:#1f2937;--muted:#5f6b7a;--line:#e3e8ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial;color:var(--text)}.wrap{max-width:850px;margin:auto;padding:20px 14px 50px}.hero{background:linear-gradient(120deg,#e7f4eb,#edf3fc);padding:24px;border-radius:18px;margin-bottom:18px}.hero h1{margin:0 0 8px;font-size:clamp(24px,5vw,34px)}.hero p{margin:4px 0;color:#465567}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 3px 12px #15243a08}.card h2{margin:0 0 6px;font-size:21px}.sub{color:var(--muted);margin:0 0 14px}.q{border-top:1px solid var(--line);padding:14px 0}.q:first-of-type{border-top:0}.sentence{font-weight:650;margin-bottom:9px}.options{display:flex;gap:10px;flex-wrap:wrap}.option{border:1px solid #ccd5df;border-radius:12px;padding:8px 12px;cursor:pointer;background:#fff;display:inline-flex;gap:7px;align-items:center}.option:has(input:checked){border-color:var(--blue);background:#eef5ff}.option input{accent-color:var(--blue)}.feedback{font-size:14px;margin-top:8px;padding:9px 11px;border-radius:9px;display:none}.feedback.show{display:block}.feedback.ok{background:#eaf6ee;color:#24623e}.feedback.no{background:#fff1e9;color:#92511d}.feedback.alt{background:#eaf2ff;color:#244d80}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--green);color:#fff}button.secondary{background:#e9eef5;color:#34475d}#result{font-size:18px;font-weight:700;margin-top:12px}.key{display:none;margin-top:14px;padding:12px;background:#f3f6fa;border-radius:10px}.key.show{display:block}.key ol{padding-left:24px;margin:6px 0}.small{font-size:13px;color:var(--muted)}@media print{body{background:white}.hero,.card{box-shadow:none}.actions, .feedback{display:none!important}.key{display:block!important}}
+</style></head>
+<body><div class="wrap">
+<header class="hero"><h1>Gerunds & Infinitives</h1><p>Interactive practice • Choose an answer for each question, then check your score.</p><p class="small">Some verbs accept both forms. When you choose either suitable form, you’ll see a note explaining the alternative.</p></header>
+<section class="card" id="exercise1"><h2>Exercise 1 – Green Choices</h2><p class="sub">Choose the correct verb form.</p><div id="q1"></div></section>
+<section class="card" id="exercise2"><h2>Exercise 2 – Let’s Practice</h2><p class="sub">Choose the correct form of the verb in parentheses.</p><div id="q2"></div></section>
+<section class="card"><div class="actions"><button onclick="checkScore()">Check my score</button><button class="secondary" onclick="resetQuiz()">Try again</button><button class="secondary" onclick="toggleKey()">Show / hide answer key</button></div><div id="result" aria-live="polite"></div><div class="key" id="answerKey"></div></section>
+</div>
+<script>
+const exercises=[
+{title:'Exercise 1',items:[
+['Do you want ___ a positive impact on the environment?','having','to have','to have',null],
+['I suggest ___ these steps a try.','giving','to give','giving',null],
+['Do you hate ___ away old clothes in the garbage?','throwing','to throw','both','Both forms are correct: “hate throwing” and “hate to throw.”'],
+['Consider ___ clothes that no longer fit you to other people.','giving','to give','giving',null],
+['Quit ___ disposable batteries.','using','to use','using',null],
+['Begin ___ rechargeable batteries.','using','to use','both','Both forms are correct: “begin using” and “begin to use.”'],
+['Learn ___ products with less packaging.','buying','to buy','to buy',null],
+['Attempt ___ large containers of drinks instead of individual servings.','buying','to buy','to buy','“Attempt to buy” is the expected, more natural answer here. “Attempt buying” can be used when presenting buying as a method/experiment, but it is less natural in this sentence.'],
+['Learn ___ creating trash whenever possible.','avoiding','to avoid','to avoid',null],
+['When ordering food, avoid ___ unnecessary utensils and napkins.','taking','to take','taking',null],
+['Start ___ a shopping list before you go shopping.','making','to make','both','Both forms are correct: “start making” and “start to make.”'],
+['This will help you stop ___ things you don’t need on impulse.','buying','to buy','buying',null],
+['Keep ___ your supermarket bags.','reusing','to reuse','reusing',null]
+]},
+{title:'Exercise 2',items:[
+['She is considering ___ the debate club. (join)','joining','to join','joining',null],
+['He keeps ___ his notebook. (forget)','forgetting','to forget','forgetting',null],
+['They hate ___ in lines. (wait)','waiting','to wait','both','Both forms are correct: “hate waiting” and “hate to wait.”'],
+['I decided ___ the debate club. (join)','joining','to join','to join',null],
+['Imagine ___ on another planet! (live)','living','to live','living',null],
+['They agreed ___ together. (work)','working','to work','to work',null],
+['We began ___ on the project. (work)','working','to work','both','Both forms are correct: “began working” and “began to work.”'],
+['My friend offered ___ the lesson. (explain)','explaining','to explain','to explain',null]
+]}];
+let selections={};
+function render(){exercises.forEach((ex,ei)=>{const target=document.getElementById(ei===0?'q1':'q2');target.innerHTML=ex.items.map((q,qi)=>{const id=`${ei}-${qi}`;return `<div class="q"><div class="sentence">${qi+1}. ${q[0]}</div><div class="options">${[q[1],q[2]].map((choice,ci)=>`<label class="option"><input type="radio" name="${id}" value="${choice}" onchange="selectAnswer('${id}',${ei},${qi},'${choice.replace(/'/g,"\\'")}')"> ${choice}</label>`).join('')}</div><div class="feedback" id="f-${id}"></div></div>`}).join('')});
+const key=document.getElementById('answerKey');key.innerHTML='<strong>Answer key</strong><ol>'+exercises.flatMap(ex=>ex.items).map(q=>`<li>${q[3]==='both' ? (q[1]+' / '+q[2]) : q[3]}${q[4]?` <span class="small">— ${q[4]}</span>`:''}</li>`).join('')+'</ol>';
+}
+function selectAnswer(id,ei,qi,val){selections[id]=val;const q=exercises[ei].items[qi],fb=document.getElementById('f-'+id);fb.className='feedback show';if(q[3]==='both'){fb.className+=' alt';fb.innerHTML='✓ Good choice! Both answers are suitable. '+q[4];}else if(val===q[3]){fb.className+=' ok';fb.textContent='✓ Correct!';}else{fb.className+=' no';fb.innerHTML='Not quite. The expected answer is <strong>'+q[3]+'</strong>.'+(q[4]?' '+q[4]:'');}}
+function checkScore(){let score=0,total=0;exercises.forEach((ex,ei)=>ex.items.forEach((q,qi)=>{total++;const id=`${ei}-${qi}`,chosen=selections[id];if(chosen&&(q[3]==='both'?true:chosen===q[3]))score++;}));const missing=total-Object.keys(selections).length;document.getElementById('result').textContent=`Your score: ${score} / ${total}${missing?` • ${missing} unanswered`:''}`;}
+function toggleKey(){document.getElementById('answerKey').classList.toggle('show')}
+function resetQuiz(){selections={};document.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false);document.querySelectorAll('.feedback').forEach(f=>{f.className='feedback';f.textContent=''});document.getElementById('result').textContent='';document.getElementById('answerKey').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
+render();
+</script></body></html>
